@@ -33,7 +33,7 @@ h_1 = r, i.e. every variable occurring**.
 not log-concave if and only if t ≥ 2 and (r, t) ≠ (3, 2). In particular the answer to
 9(2) is yes, with t_0(3) = 3 and t_0(r) = 2 for r ≥ 4, and there are no gaps.
 
-Each cell has exactly one source:
+Sources by cell:
 
 | cell | status | source |
 |---|---|---|
@@ -41,21 +41,28 @@ Each cell has exactly one source:
 | (3, 2) | all log-concave | AlphaProof Nexus, [arXiv:2605.22763](https://arxiv.org/abs/2605.22763) (Science, doi:10.1126/science.aej2213); Lean proof `hilbert_functions_5.lean`, theorem `P5`, in [google-deepmind/alphaproof-nexus-results](https://github.com/google-deepmind/alphaproof-nexus-results) |
 | **(3, 3)** | **fails** | **Theorem B below** |
 | (3, 4) | fails | Zanello, Theorem 8(1) |
-| (3, t ≥ 5) | fails | AlphaProof Nexus, Lean theorem `P7` (`hilbert_functions_7.lean`); also Theorem A below |
+| (3, t ≥ 5) | fails | AlphaProof Nexus, inside the Lean proofs of `P7` (`hilbert_functions_7.lean`, lemma `exists_dip_sequence_r3`) and `P8` (`hilbert_functions_8.lean`, lemma `exists_non_lc_r3`); also Theorem A below |
 | (4, 2), (4, 3); (r ≥ 5, 2) | fails | Zanello, Theorem 8(2) (which covers 2 ≤ t ≤ r+1 for every r ≥ 4) |
 | **(4, t ≥ 4); (r ≥ 5, t ≥ 3)** | **fails, with h_1 = r** | **Theorem A below** |
 
-**On the AlphaProof Nexus formalization.** In the Lean file, `ProblemP7 r` states that
-some T ≥ 1 has `ExistsNonLogConcavePureOSeq r t` for every t ≥ T. This quantifies over
-`PureOrderIdeal r`, an order ideal of monomials in r variables. Nothing requires every
-variable to occur. For r ≥ 4 the proof (lemmas `reduction_to_r3` and
-`exists_dip_sequence`) embeds a 3-variable example into r variables, so its h_1 is 3.
-Under Zanello's convention (h_1 = r), `P7` therefore settles Question 9(2) for r = 3
-only. Their 3-variable family is x^t y^t z^t together with x^(3t−i) y^i for
-0 ≤ i ≤ t−2, for t ≥ 5. The companion statement `ProblemP8 r` asserts only that a least
-threshold exists. It follows from `P7` by well-ordering and does not give the value of
-t_0. Theorem A is the same idea made to use all r variables. It is an easy repair, not a
-deep step.
+**On the AlphaProof Nexus formalization.** In `hilbert_functions_7.lean`, `ProblemP7 r`
+states that some T ≥ 1 has `ExistsNonLogConcavePureOSeq r t` for every t ≥ T. It is an
+existence statement. The value T = 5 appears only in the proof, through lemma
+`exists_dip_sequence_r3`. The statement quantifies over `PureOrderIdeal r`, an order
+ideal of monomials in r variables, and nothing requires every variable to occur. For
+r ≥ 4 the proof (lemma `exists_dip_sequence`, via `embedPureOrderIdeal`) embeds a
+3-variable example into r variables, so its h_1 is 3. Under Zanello's convention
+(h_1 = r), `P7` therefore settles Question 9(2) for r = 3 only. The 3-variable family is
+x^t y^t z^t together with x^(3t−i) y^i for 0 ≤ i ≤ t−2, for t ≥ 5.
+
+`hilbert_functions_8.lean` proves the same existence again, by the same embedding for
+r ≥ 4 (lemma `exists_non_lc_of_r3`). Its 3-variable family is x^2 y^2 z^(t+1) together
+with x^(t+5−i) y^i (lemma `exists_non_lc_r3`, t ≥ 5). That is exactly Theorem A below
+for r = 3 and e = t + 5. `ProblemP8 r` itself asserts only that a least threshold
+exists. It follows from `P7` by well-ordering and does not give the value of t_0.
+
+So Theorem A is their r = 3 family rewritten to use all r variables. It is an easy
+repair, not a deep step.
 
 ## Theorem A (all codimensions, all large types)
 
@@ -69,7 +76,8 @@ Their pure O-sequence has h_1 = r, type t, and last three entries
   (h_{e−2}, h_{e−1}, h_e) = ( C(r+1, 2) + t − 1,  r + t − 1,  t ).
 
 It fails log-concavity at degree e−1 exactly when (t−1)(r−2) > r: for r = 3 when t ≥ 5,
-for r = 4 when t ≥ 4, and for r ≥ 5 when t ≥ 3.
+for r = 4 when t ≥ 4, and for r ≥ 5 when t ≥ 3. (Nothing is claimed about the other
+degrees when the inequality does not hold.)
 
 *Proof.* The t monomials are distinct and have the same degree, so none divides another.
 They are the maximal elements, and the type is t. F involves every variable, so h_1 = r.
@@ -148,13 +156,13 @@ h-vectors for type 3, e ≤ 12, and for type 4, e ≤ 11. Locally it also agreed
 
 * Theorems A and B are proved above for all parameters stated. `check.py` is a numerical
   check of them, not a proof: Theorem A for 3 ≤ r ≤ 8, 2 ≤ t ≤ 16 at three socle degrees
-  each, and Theorem B for 34 ≤ e ≤ 60.
+  each (the tail, and whether degree e−1 fails), and Theorem B for 34 ≤ e ≤ 60.
 * The cited cells rest on the cited proofs. `check.py` also rebuilds Zanello's Theorem 8
   families from his proof and confirms that they fail log-concavity: (3,4) at
   e = 12, 13, 20, and (r, t) for 4 ≤ r ≤ 8, 2 ≤ t ≤ r+1 at one socle degree each.
 * The minimality of e = 34 for type 3 is a computation only.
-* I found no earlier statement of the (3,3) case, or of genuinely codimension-r examples
-  in every type t ≥ 2 for r ≥ 4. I searched works citing arXiv:2210.09447 (OpenAlex,
+* I found no earlier statement of the (3,3) case, or of examples with h_1 = r in every
+  type t ≥ 2 for r ≥ 4. I searched works citing arXiv:2210.09447 (OpenAlex,
   Semantic Scholar), arXiv listings for "pure O-sequence" and for Zanello, and the
   AlphaProof Nexus paper and repository. That is a search result, not a guarantee.
 

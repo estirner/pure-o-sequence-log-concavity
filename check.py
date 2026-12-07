@@ -11,8 +11,8 @@ Every h-vector below is computed by listing all divisors of all generators as a 
 exponent vectors. No counting formula is used. The script checks:
   1. the type-3 example in three variables (Theorem B) at e = 34..60, including the three
      values that README.md derives by hand;
-  2. the two-generator-shape family (Theorem A) for 3 <= r <= 8, 2 <= t <= 16 and three
-     socle degrees each: the last three entries, and that log-concavity fails exactly when
+  2. the family of Theorem A for 3 <= r <= 8, 2 <= t <= 16 and three socle degrees each:
+     the last three entries, and that h_{e-2} h_e > h_{e-1}^2 exactly when
      (t-1)(r-2) > r;
   3. the families from Zanello's Theorem 8, which the README cites for (3,4), (4,2),
      (4,3) and (r,2), r >= 5 (checked at one or more socle degrees, r <= 8);
@@ -44,6 +44,7 @@ def check_pure(gens, r, t):
     """Generators: t distinct monomials of one degree in r variables, every variable used."""
     e = sum(gens[0])
     ok = (len(gens) == t and len(set(gens)) == t and all(len(g) == r for g in gens)
+          and all(a >= 0 for g in gens for a in g)
           and all(sum(g) == e for g in gens) and all(any(g[v] for g in gens) for v in range(r)))
     return ok, e
 
@@ -133,7 +134,7 @@ def main():
     print("## 2. Theorem A: (h_{e-2}, h_{e-1}, h_e) = (C(r+1,2)+t-1, r+t-1, t)\n")
     print("Fails log-concavity at degree e-1 exactly when (t-1)(r-2) > r. "
           "Each (r, t) checked at e = e0, e0+1, e0+4 with e0 = max(2r+1, t).\n")
-    print("| r | t range | e0 for t = 2..16 | all tails as predicted | non-log-concave exactly for |")
+    print("| r | t range | e0 for t = 2..16 | all tails as predicted | degree e-1 fails exactly for |")
     print("|---|---|---|---|---|")
     for r in range(3, 9):
         nonlc = []

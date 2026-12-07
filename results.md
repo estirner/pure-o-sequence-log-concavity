@@ -42,7 +42,7 @@ e = 34, full h-vector:
 
 Fails log-concavity at degree e-1 exactly when (t-1)(r-2) > r. Each (r, t) checked at e = e0, e0+1, e0+4 with e0 = max(2r+1, t).
 
-| r | t range | e0 for t = 2..16 | all tails as predicted | non-log-concave exactly for |
+| r | t range | e0 for t = 2..16 | all tails as predicted | degree e-1 fails exactly for |
 |---|---|---|---|---|
 | 3 | 2..16 | 7..16 | yes | t >= 5 |
 | 4 | 2..16 | 9..16 | yes | t >= 4 |
