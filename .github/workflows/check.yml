@@ -1,0 +1,25 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Theorems A and B, Zanello's families, the table (exact divisor counts)
+        run: |
+          python3 check.py | tee out.md
+          diff -u results.md out.md
+      - name: Exhaustive search, type 3 in three variables, socle degree <= 34
+        run: |
+          gcc -O2 -Wall -Wextra -o search3 search3.c
+          ./search3 3 2 33 0 | tee search_2_33.txt
+          tail -n 1 search_2_33.txt | grep -qx "TOTAL nonlogconcave=0"
+          ./search3 3 34 34 0 | tee search_34.txt
+          tail -n 1 search_34.txt | grep -qx "TOTAL nonlogconcave=10"
+      - name: Independent Python cross-check of the search program
+        run: |
+          python3 crosscheck_search.py ./search3 3 2 12
+          python3 crosscheck_search.py ./search3 4 2 11
